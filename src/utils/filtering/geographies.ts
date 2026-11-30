@@ -67,6 +67,8 @@ export async function GeographyFiltering(
         (err, data) => {
           if (err) {
             console.error(err);
+            resolve({});
+            return;
           }
           LocationsFlat = JSON.parse(data);
           resolve({});
