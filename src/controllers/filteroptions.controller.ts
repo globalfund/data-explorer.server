@@ -20,7 +20,10 @@ export class FilteroptionsController {
 
   @get('/filter-options/geography/{type}')
   @response(200)
-  async filterOptionsGeography(@param.path.string('type') type: string) {
+  async filterOptionsGeography(
+    @param.path.string('type') type: string,
+    @param.query.string('write') write?: boolean,
+  ) {
     let url = urls.FILTER_OPTIONS_GEOGRAPHIES;
     let dataPath = GeographyMapping.dataPath;
     if (type === 'Portfolio View') {
@@ -174,7 +177,7 @@ export class FilteroptionsController {
           },
         };
 
-        if (type === 'Standard View') {
+        if (type === 'Standard View' && write) {
           const flattened: FilterGroupOption[] = [];
           result.data.options.forEach((item1: any) => {
             flattened.push({name: item1.name, value: item1.value});
