@@ -84,9 +84,18 @@
     "typescript": "~5.7.3"
   },
   "resolutions": {
+    "**/@loopback/boot/glob": "^14.0.6",
+    "**/@loopback/build/glob": "^14.0.6",
+    "**/@loopback/build/rimraf/glob": "^14.0.6",
+    "**/@typescript-eslint/typescript-estree/minimatch": "^11.0.8",
     "**/hyperid/uuid": "^11.1.1",
     "**/mocha/diff": "^8.0.4",
+    "**/mocha/glob": "^14.0.6",
+    "**/mocha/minimatch": "^11.0.8",
     "**/mocha/serialize-javascript": "^7.1.4",
-    "**/openapi-typescript/undici": "^6.29.1"
+    "**/nyc/glob": "^14.0.6",
+    "**/openapi-typescript/undici": "^6.29.1",
+    "**/test-exclude/glob": "^14.0.6",
+    "**/test-exclude/minimatch": "^11.0.8"
   }
 }
