@@ -24,5 +24,5 @@
     "Total operating costs"
   ],
   "urlParams": "?$apply=filter(financialCategories/any(c: c/name ne null)<filterString>)/join(financialCategories as fc)/groupby((periodFrom,fc/name),aggregate(actualAmount with sum as actual,plannedAmount with sum as planned))",
-  "hierarchyUrlParams": "?$filter=financialCategories/any(c: c/name ne null)<filterString>&$select=periodFrom,fc,actualAmount,plannedAmount&$expand=fc($expand=parent($expand=parent),children($expand=children))"
+  "hierarchyUrlParams": "?$filter=financialCategories/any(c: c/name ne null)<filterString>&$select=periodFrom,financialCategories,actualAmount,plannedAmount&$expand=financialCategories($expand=parent($expand=parent),children($expand=children))"
 }

@@ -1,21 +1,11 @@
 {
   "dataPath": "value[0]",
   "implementationPeriodArray": "implementationPeriods",
-  "implementationPeriodFrom": "implementationPeriodFrom",
+  "implementationPeriodFrom": "periodFrom",
   "implementationPeriod": {
-    "financialIndicators": "financialIndicators",
-    "financialIndicator": {
-      "value": "actualAmount",
-      "type": "indicatorName",
-      "types": [
-        {
-          "label": "Disbursement",
-          "value": "Disbursement Amount - Reference Rate"
-        },
-        {"label": "Commitment", "value": "Commitment Amount - Reference Rate"},
-        {"label": "Signed", "value": "Total Signed Amount - Reference Rate"}
-      ]
-    },
+    "signed": "totalSignedAmount_ReferenceRate",
+    "commitment": "totalCommitmentAmount_ReferenceRate",
+    "disbursement": "totalDisbursedAmount_ReferenceRate",
     "code": "code",
     "status": "status.statusName",
     "narratives": "narratives",
@@ -26,9 +16,9 @@
       "type": "narrativeType",
       "types": ["Goal", "Objective"]
     },
-    "boardApprovedDate": "milestones[0].date",
+    "boardApprovedDate": "boardApprovedDate",
     "startDate": "periodStartDate",
     "endDate": "periodEndDate"
   },
-  "urlParams": "?$filter=code eq '<code>'&$expand=implementationPeriods($expand=financialIndicators,status,narratives,milestones)"
+  "urlParams": "?$filter=code eq '<code>'&$select=implementationPeriods&$expand=implementationPeriods($select=periodFrom,boardApprovedDate,totalSignedAmount_ReferenceRate,totalCommitmentAmount_ReferenceRate,totalDisbursedAmount_ReferenceRate,code,periodStartDate,periodEndDate;$expand=status($select=statusName),narratives($select=narrativeText,narrativeIndex,narrativeLanguage,narrativeType))"
 }

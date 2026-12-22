@@ -54,7 +54,10 @@ export async function filterDocuments(
       str = urlParams.replace('<filterString>', str);
     }
   } else if (urlParams) {
-    str = urlParams.replace('<filterString>', '');
+    str = urlParams.replace('$filter=<filterString>&', '');
+    str = str.replace('filter(<filterString>)/', '');
+    str = str.replace('<filterString>/', '');
+    str = str.replace('<filterString>', '');
   }
 
   return str;

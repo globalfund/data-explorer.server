@@ -228,37 +228,20 @@ export class GrantsController {
             GrantOverviewMapping.implementationPeriod.status,
             '',
           );
-          const financialIndicators = _.get(
+          data.disbursement = _.get(
             period,
-            GrantOverviewMapping.implementationPeriod.financialIndicators,
-            [],
+            GrantOverviewMapping.implementationPeriod.disbursement,
+            0,
           );
-          data.disbursement = _.sumBy(
-            _.filter(financialIndicators, {
-              [GrantOverviewMapping.implementationPeriod.financialIndicator
-                .type]:
-                GrantOverviewMapping.implementationPeriod.financialIndicator
-                  .types[0].value,
-            }),
-            GrantOverviewMapping.implementationPeriod.financialIndicator.value,
+          data.commitment = _.get(
+            period,
+            GrantOverviewMapping.implementationPeriod.commitment,
+            0,
           );
-          data.commitment = _.sumBy(
-            _.filter(financialIndicators, {
-              [GrantOverviewMapping.implementationPeriod.financialIndicator
-                .type]:
-                GrantOverviewMapping.implementationPeriod.financialIndicator
-                  .types[1].value,
-            }),
-            GrantOverviewMapping.implementationPeriod.financialIndicator.value,
-          );
-          data.signed = _.sumBy(
-            _.filter(financialIndicators, {
-              [GrantOverviewMapping.implementationPeriod.financialIndicator
-                .type]:
-                GrantOverviewMapping.implementationPeriod.financialIndicator
-                  .types[2].value,
-            }),
-            GrantOverviewMapping.implementationPeriod.financialIndicator.value,
+          data.signed = _.get(
+            period,
+            GrantOverviewMapping.implementationPeriod.signed,
+            0,
           );
           data.boardApprovedDate = moment(
             _.get(
