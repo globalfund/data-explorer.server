@@ -76,37 +76,41 @@ export class PledgescontributionsController {
       'activityArea/name',
       'pledge-contribution',
     );
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
-    const url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+    const url1Pledge = `${urls.FI_PLEDGE}/${filterString1}`;
+    const url1Contribution = `${urls.FI_CONTRIBUTION}/${filterString1}`;
+    const url2 = `${urls.FI_PLEDGE}/${filterString2}`;
 
     return axios
-      .all([axios.get(url1), axios.get(url2)])
+      .all([
+        axios.get(url1Pledge),
+        axios.get(url1Contribution),
+        axios.get(url2),
+      ])
       .then(responses => {
-        const totalValues = _.get(
+        const totalPledgeValues = _.get(
           responses[0].data,
-          PledgesContributionsStatsFieldsMapping.dataPath,
+          PledgesContributionsStatsFieldsMapping.dataPathArray,
+          [],
+        );
+        const totalContributionValues = _.get(
+          responses[1].data,
+          PledgesContributionsStatsFieldsMapping.dataPathArray,
           [],
         );
         const donorTypesCount = _.get(
-          responses[1].data,
+          responses[2].data,
           PledgesContributionsStatsFieldsMapping.dataPath,
           [],
         );
 
         const totalPledges = _.get(
-          _.find(totalValues, {
-            [PledgesContributionsStatsFieldsMapping.indicatorField]:
-              PledgesContributionsStatsFieldsMapping.pledgeIndicator,
-          }),
+          totalPledgeValues,
           PledgesContributionsStatsFieldsMapping.pledgeAmount,
           0,
         );
 
         const totalContributions = _.get(
-          _.find(totalValues, {
-            [PledgesContributionsStatsFieldsMapping.indicatorField]:
-              PledgesContributionsStatsFieldsMapping.contributionIndicator,
-          }),
+          totalContributionValues,
           PledgesContributionsStatsFieldsMapping.contributionAmount,
           0,
         );
@@ -140,13 +144,19 @@ export class PledgescontributionsController {
       'activityArea/name',
       'pledge-contribution',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const pledgeUrl = `${urls.FI_PLEDGE}/${filterString}`;
+    const contributionUrl = `${urls.FI_CONTRIBUTION}/${filterString}`;
 
     return axios
-      .get(url)
-      .then((resp: AxiosResponse) => {
-        const rawData = _.get(
-          resp.data,
+      .all([axios.get(pledgeUrl), axios.get(contributionUrl)])
+      .then((responses: AxiosResponse[]) => {
+        const rawDataPledge = _.get(
+          responses[0].data,
+          PledgesContributionsBarFieldsMapping.dataPath,
+          [],
+        );
+        const rawDataContribution = _.get(
+          responses[1].data,
           PledgesContributionsBarFieldsMapping.dataPath,
           [],
         );
@@ -164,7 +174,7 @@ export class PledgescontributionsController {
 
         const formatted: any[] = [];
 
-        rawData.forEach((item: any) => {
+        [...rawDataPledge, ...rawDataContribution].forEach((item: any) => {
           const obj = {
             indicatorName: _.get(
               item,
@@ -251,7 +261,7 @@ export class PledgescontributionsController {
           data.push(obj);
         });
 
-        return {data};
+        return {data: _.orderBy(data, v => v.items.length, ['desc'])};
       })
       .catch(handleDataApiError);
   }
@@ -270,7 +280,7 @@ export class PledgescontributionsController {
       'activityArea/name',
       'pledge-contribution',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls[type === 'pledge' ? 'FI_PLEDGE' : 'FI_CONTRIBUTION']}/${filterString}`;
 
     return axios
       .get(url)
@@ -381,13 +391,19 @@ export class PledgescontributionsController {
       'activityArea/name',
       'pledge-contribution',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const pledgeUrl = `${urls.FI_PLEDGE}/${filterString}`;
+    const contributionUrl = `${urls.FI_CONTRIBUTION}/${filterString}`;
 
     return axios
-      .get(url)
-      .then((resp: AxiosResponse) => {
-        const rawData = _.get(
-          resp.data,
+      .all([axios.get(pledgeUrl), axios.get(contributionUrl)])
+      .then((resp: AxiosResponse[]) => {
+        const rawDataPledge = _.get(
+          resp[0].data,
+          PledgesContributionsBarFieldsMapping.dataPath,
+          [],
+        );
+        const rawDataContribution = _.get(
+          resp[1].data,
           PledgesContributionsBarFieldsMapping.dataPath,
           [],
         );
@@ -405,7 +421,7 @@ export class PledgescontributionsController {
 
         const formatted: any[] = [];
 
-        rawData.forEach((item: any) => {
+        [...rawDataPledge, ...rawDataContribution].forEach((item: any) => {
           const obj = {
             indicatorName: _.get(
               item,
@@ -492,7 +508,7 @@ export class PledgescontributionsController {
           data.push(obj);
         });
 
-        return {data};
+        return {data: _.orderBy(data, v => v._children.length, ['desc'])};
       })
       .catch(handleDataApiError);
   }
@@ -514,8 +530,8 @@ export class PledgescontributionsController {
       'activityArea/name',
       'pledge-contribution',
     );
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
-    const url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+    const url1 = `${urls.FI_PLEDGE}/${filterString1}`;
+    const url2 = `${urls.FI_CONTRIBUTION}/${filterString2}`;
 
     const data = await getBarData([url1, url2]);
 
@@ -545,8 +561,8 @@ export class PledgescontributionsController {
       'activityArea/name',
       'pledge-contribution',
     );
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
-    const url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+    const url1 = `${urls.FI_PLEDGE}/${filterString1}`;
+    const url2 = `${urls.FI_CONTRIBUTION}/${filterString2}`;
 
     return getBarData([url1, url2]);
   }
@@ -561,7 +577,7 @@ export class PledgescontributionsController {
       'activityArea/name',
       'pledge-contribution',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_PLEDGE}/${filterString}`;
 
     return axios
       .get(url)

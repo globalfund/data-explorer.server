@@ -37,47 +37,56 @@ export class DisbursementsController {
       `${componentField}/name`,
       'disbursement',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const urlDisbursement = `${urls.FI_DISBURSEMENT}/${filterString}`;
+    const urlCommitment = `${urls.FI_COMMITMENT}/${filterString}`;
+    const urlSigned = `${urls.FI_SIGNED}/${filterString}`;
 
     return axios
-      .get(url)
-      .then((resp: AxiosResponse) => {
-        const raw = _.get(
-          resp.data,
-          FinancialInsightsStatsMapping.dataPath,
-          [],
-        );
-        return {
-          data: [
-            {
-              signed: _.get(
-                _.find(raw, {
-                  [FinancialInsightsStatsMapping.indicatorField]:
-                    FinancialInsightsStatsMapping.signed,
-                }),
-                FinancialInsightsStatsMapping.valueField,
-                0,
-              ),
-              committed: _.get(
-                _.find(raw, {
-                  [FinancialInsightsStatsMapping.indicatorField]:
-                    FinancialInsightsStatsMapping.commitment,
-                }),
-                FinancialInsightsStatsMapping.valueField,
-                0,
-              ),
-              disbursed: _.get(
-                _.find(raw, {
-                  [FinancialInsightsStatsMapping.indicatorField]:
-                    FinancialInsightsStatsMapping.disbursement,
-                }),
-                FinancialInsightsStatsMapping.valueField,
-                0,
-              ),
-            },
-          ],
-        };
-      })
+      .all([
+        axios.get(urlDisbursement),
+        axios.get(urlCommitment),
+        axios.get(urlSigned),
+      ])
+      .then(
+        axios.spread(async (...responses) => {
+          const rawDisbursement = _.get(
+            responses[0].data,
+            FinancialInsightsStatsMapping.dataPath,
+            [],
+          );
+          const rawCommitment = _.get(
+            responses[1].data,
+            FinancialInsightsStatsMapping.dataPath,
+            [],
+          );
+          const rawSigned = _.get(
+            responses[2].data,
+            FinancialInsightsStatsMapping.dataPath,
+            [],
+          );
+          return {
+            data: [
+              {
+                signed: _.get(
+                  rawSigned,
+                  FinancialInsightsStatsMapping.valueField,
+                  0,
+                ),
+                committed: _.get(
+                  rawCommitment,
+                  FinancialInsightsStatsMapping.valueField,
+                  0,
+                ),
+                disbursed: _.get(
+                  rawDisbursement,
+                  FinancialInsightsStatsMapping.valueField,
+                  0,
+                ),
+              },
+            ],
+          };
+        }),
+      )
       .catch(handleDataApiError);
   }
 
@@ -105,7 +114,7 @@ export class DisbursementsController {
       `implementationPeriod/grant/${componentField}/name`,
       'disbursement',
     );
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
+    const url1 = `${urls.FI_DISBURSEMENT}/${filterString1}`;
     const nameField1 = BarChartFieldsMapping.name.replace(
       '<componentField>',
       componentField,
@@ -129,7 +138,7 @@ export class DisbursementsController {
         `implementationPeriod/grant/${componentField}/parent/name`,
         'disbursement',
       );
-      url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+      url2 = `${urls.FI_DISBURSEMENT}/${filterString2}`;
     }
 
     return axios
@@ -222,7 +231,7 @@ export class DisbursementsController {
       `implementationPeriod/grant/${componentField}/name`,
       'disbursement',
     );
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
+    const url1 = `${urls.FI_DISBURSEMENT}/${filterString1}`;
     const nameField1 = LineChartFieldsMapping.line.replace(
       '<componentField>',
       componentField,
@@ -246,7 +255,7 @@ export class DisbursementsController {
         `implementationPeriod/grant/${componentField}/parent/name`,
         'disbursement',
       );
-      url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+      url2 = `${urls.FI_DISBURSEMENT}/${filterString2}`;
     }
 
     return axios
@@ -373,14 +382,18 @@ export class DisbursementsController {
       `implementationPeriod/grant/${componentField}/name`,
       'disbursement',
     );
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
+    const signedUrl1 = `${urls.FI_SIGNED}/${filterString1}`;
+    const commitmentUrl1 = `${urls.FI_COMMITMENT}/${filterString1}`;
+    const disbursementUrl1 = `${urls.FI_DISBURSEMENT}/${filterString1}`;
     const nameField1 = TableFieldsMapping.component.replace(
       '<componentField>',
       componentField,
     );
 
     let filterString2 = '';
-    let url2 = '';
+    let signedUrl2 = '';
+    let commitmentUrl2 = '';
+    let disbursementUrl2 = '';
     const nameField2 = TableFieldsMapping.component.replace(
       '<componentField>',
       `${componentField}.parent`,
@@ -397,17 +410,57 @@ export class DisbursementsController {
         `implementationPeriod/grant/${componentField}/parent/name`,
         'disbursement',
       );
-      url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+      signedUrl2 = `${urls.FI_SIGNED}/${filterString2}`;
+      commitmentUrl2 = `${urls.FI_COMMITMENT}/${filterString2}`;
+      disbursementUrl2 = `${urls.FI_DISBURSEMENT}/${filterString2}`;
     }
 
     return axios
       .all(
-        _.filter([url1, url2], url => url !== '').map((url: string) =>
-          axios.get(url),
-        ),
+        _.filter(
+          [
+            signedUrl1,
+            commitmentUrl1,
+            disbursementUrl1,
+            signedUrl2,
+            commitmentUrl2,
+            disbursementUrl2,
+          ],
+          url => url !== '',
+        ).map((url: string) => axios.get(url)),
       )
       .then(
         axios.spread((...responses) => {
+          const signedRawData1 = _.get(
+            responses[0],
+            `data.${TableFieldsMapping.dataPath}`,
+            [],
+          );
+          const commitmentRawData1 = _.get(
+            responses[1],
+            `data.${TableFieldsMapping.dataPath}`,
+            [],
+          );
+          const disbursementRawData1 = _.get(
+            responses[2],
+            `data.${TableFieldsMapping.dataPath}`,
+            [],
+          );
+          const signedRawData2 = _.get(
+            responses[3],
+            `data.${TableFieldsMapping.dataPath}`,
+            [],
+          );
+          const commitmentRawData2 = _.get(
+            responses[4],
+            `data.${TableFieldsMapping.dataPath}`,
+            [],
+          );
+          const disbursementRawData2 = _.get(
+            responses[5],
+            `data.${TableFieldsMapping.dataPath}`,
+            [],
+          );
           const rawData1 = _.get(
             responses[0],
             `data.${TableFieldsMapping.dataPath}`,
@@ -419,8 +472,14 @@ export class DisbursementsController {
             [],
           );
 
-          const groupedByComponent1 = _.groupBy(rawData1, nameField1);
-          const groupedByComponent2 = _.groupBy(rawData2, nameField2);
+          const groupedByComponent1 = _.groupBy(
+            [...signedRawData1, ...commitmentRawData1, ...disbursementRawData1],
+            nameField1,
+          );
+          const groupedByComponent2 = _.groupBy(
+            [...signedRawData2, ...commitmentRawData2, ...disbursementRawData2],
+            nameField2,
+          );
 
           return {
             data: _.orderBy(
@@ -514,7 +573,7 @@ export class DisbursementsController {
       'implementationPeriod/grant/activityArea/name',
       'disbursement',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}&t=t`;
+    const url = `${urls.FI_DISBURSEMENT}/${filterString}`;
 
     return axios
       .get(url)
@@ -637,7 +696,7 @@ export class DisbursementsController {
       'implementationPeriod/grant/activityArea/name',
       'disbursement',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_DISBURSEMENT}/${filterString}`;
 
     return axios
       .get(url)
@@ -725,7 +784,7 @@ export class DisbursementsController {
       'activityArea/name',
       'disbursement',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_DISBURSEMENT}/${filterString}`;
 
     return axios
       .get(url)

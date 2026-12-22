@@ -35,7 +35,7 @@ export class BudgetsController {
       'implementationPeriod/grant/activityArea/name',
       'budget',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_BUDGET}/${filterString}`;
 
     return axios
       .get(url)
@@ -74,7 +74,7 @@ export class BudgetsController {
       `implementationPeriod/grant/${componentField}/name`,
       'budget',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_BUDGET}/${filterString}`;
 
     return axios
       .get(url)
@@ -203,7 +203,7 @@ export class BudgetsController {
       `implementationPeriod/grant/${componentField}/name`,
       'budget',
     );
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
+    const url1 = `${urls.FI_BUDGET}/${filterString1}`;
     const nameField1 = BudgetsTreemapFieldsMapping.name.replace(
       '<componentField>',
       componentField,
@@ -227,7 +227,7 @@ export class BudgetsController {
         `implementationPeriod/grant/${componentField}/parent/name`,
         'budget',
       );
-      url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+      url2 = `${urls.FI_BUDGET}/${filterString2}`;
     }
 
     return axios
@@ -367,7 +367,7 @@ export class BudgetsController {
       'implementationPeriod/grant/activityArea/name',
       'budget',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_BUDGET}/${filterString}`;
 
     return axios
       .get(url)
@@ -448,7 +448,7 @@ export class BudgetsController {
       'implementationPeriod/grant/activityArea/name',
       'budget',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_BUDGET}/${filterString}`;
 
     return axios
       .get(url)
@@ -532,7 +532,7 @@ export class BudgetsController {
       `implementationPeriod/grant/${componentField}/name`,
       'budget',
     );
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
+    const url1 = `${urls.FI_BUDGET}/${filterString1}`;
     const nameField1 = BudgetsBreakdownFieldsMapping.name.replace(
       '<componentField>',
       componentField,
@@ -561,7 +561,7 @@ export class BudgetsController {
         `implementationPeriod/grant/${componentField}/parent/name`,
         'budget',
       );
-      url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+      url2 = `${urls.FI_BUDGET}/${filterString2}`;
     }
 
     return axios
@@ -671,55 +671,72 @@ export class BudgetsController {
       `implementationPeriod/grant/${componentField}/name`,
       'budget',
     );
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
-    const url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+
+    const disbursementUrl = `${urls.FI_TOTAL_DISBURSEMENT_TO_LAST_EXPENDITURE}/${filterString1}`;
+    const cashBalanceUrl = `${urls.FI_OPENING_CASH_BALANCE}/${filterString1}`;
+    const budgetUrl = `${urls.FI_TOTAL_BUDGET_TO_LAST_EXPENDITURE}/${filterString1}`;
+    const orgsDisbUrl = `${urls.FI_TOTAL_DISBURSEMENT_TO_LAST_EXPENDITURE}/${filterString2}`;
+    const orgsCashBalanceUrl = `${urls.FI_OPENING_CASH_BALANCE}/${filterString2}`;
+    const orgsBudgetUrl = `${urls.FI_TOTAL_BUDGET_TO_LAST_EXPENDITURE}/${filterString2}`;
 
     return axios
-      .all([axios.get(url1), axios.get(url2)])
+      .all([
+        axios.get(disbursementUrl),
+        axios.get(cashBalanceUrl),
+        axios.get(budgetUrl),
+        axios.get(orgsDisbUrl),
+        axios.get(orgsCashBalanceUrl),
+        axios.get(orgsBudgetUrl),
+      ])
       .then(
         axios.spread((...responses) => {
-          const raw1 = _.get(
+          const rawDisbResp = _.get(
             responses[0].data,
             BudgetsMetricsFieldsMapping.dataPath,
             [],
           );
-          const raw2 = _.get(
+          const rawCashResp = _.get(
             responses[1].data,
             BudgetsMetricsFieldsMapping.dataPath,
             [],
           );
-          const disbursement = _.find(raw1, {
-            [BudgetsMetricsFieldsMapping.indicatorNameField]:
-              BudgetsMetricsFieldsMapping.disbursementIndicatorName,
-          });
-          const cashBalance = _.find(raw1, {
-            [BudgetsMetricsFieldsMapping.indicatorNameField]:
-              BudgetsMetricsFieldsMapping.cashBalanceIndicatorName,
-          });
-          const budget = _.find(raw1, {
-            [BudgetsMetricsFieldsMapping.indicatorNameField]:
-              BudgetsMetricsFieldsMapping.budgetIndicatorName,
-          });
-          const disbursementValue = _.get(
-            disbursement,
+          const rawBudgetResp = _.get(
+            responses[2].data,
+            BudgetsMetricsFieldsMapping.dataPath,
+            [],
+          );
+          const rawOrgsDisbResp = _.get(
+            responses[3].data,
+            BudgetsMetricsFieldsMapping.dataPath,
+            [],
+          );
+          const rawOrgsCashResp = _.get(
+            responses[4].data,
+            BudgetsMetricsFieldsMapping.dataPath,
+            [],
+          );
+          const rawOrgsBudgetResp = _.get(
+            responses[5].data,
+            BudgetsMetricsFieldsMapping.dataPath,
+            [],
+          );
+          const disbursementValue = _.sumBy(
+            rawDisbResp,
             BudgetsMetricsFieldsMapping.disbursementValue,
-            0,
           );
-          const cashBalanceValue = _.get(
-            cashBalance,
+          const cashBalanceValue = _.sumBy(
+            rawCashResp,
             BudgetsMetricsFieldsMapping.cashBalanceValue,
-            0,
           );
-          const budgetValue = _.get(
-            budget,
+          const budgetValue = _.sumBy(
+            rawBudgetResp,
             BudgetsMetricsFieldsMapping.budgetValue,
-            0,
           );
           const totalValue = disbursementValue + cashBalanceValue;
           const utilization = (totalValue / budgetValue) * 100;
 
           const groupedByOrganisationType = _.groupBy(
-            raw2,
+            [...rawOrgsDisbResp, ...rawOrgsCashResp, ...rawOrgsBudgetResp],
             BudgetsMetricsFieldsMapping.organisationType,
           );
           const items = _.map(groupedByOrganisationType, (value, key) => {
@@ -909,45 +926,53 @@ export class BudgetsController {
       `implementationPeriod/grant/${componentField}/name`,
       'budget',
     );
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
-    const url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+
+    const expenditureUrl = `${urls.FI_TOTAL_EXPENDITURE_TO_LAST_EXPENDITURE}/${filterString1}`;
+    const budgetUrl = `${urls.FI_TOTAL_BUDGET_TO_LAST_EXPENDITURE}/${filterString1}`;
+    const orgsExpenditureUrl = `${urls.FI_TOTAL_EXPENDITURE_TO_LAST_EXPENDITURE}/${filterString2}`;
+    const orgsBudgetUrl = `${urls.FI_TOTAL_BUDGET_TO_LAST_EXPENDITURE}/${filterString2}`;
 
     return axios
-      .all([axios.get(url1), axios.get(url2)])
+      .all([
+        axios.get(expenditureUrl),
+        axios.get(budgetUrl),
+        axios.get(orgsExpenditureUrl),
+        axios.get(orgsBudgetUrl),
+      ])
       .then(
         axios.spread((...responses) => {
-          const raw1 = _.get(
+          const rawExpenditureResp = _.get(
             responses[0].data,
             BudgetsMetricsFieldsMapping.dataPath,
             [],
           );
-          const raw2 = _.get(
+          const rawBudgetResp = _.get(
             responses[1].data,
             BudgetsMetricsFieldsMapping.dataPath,
             [],
           );
-          const expenditure = _.find(raw1, {
-            [BudgetsMetricsFieldsMapping.indicatorNameField]:
-              BudgetsMetricsFieldsMapping.expenditureIndicatorName,
-          });
-          const budget = _.find(raw1, {
-            [BudgetsMetricsFieldsMapping.indicatorNameField]:
-              BudgetsMetricsFieldsMapping.budgetIndicatorName,
-          });
-          const expenditureValue = _.get(
-            expenditure,
-            BudgetsMetricsFieldsMapping.expenditureValue,
-            0,
+          const rawOrgsExpenditureResp = _.get(
+            responses[2].data,
+            BudgetsMetricsFieldsMapping.dataPath,
+            [],
           );
-          const budgetValue = _.get(
-            budget,
+          const rawOrgsBudgetResp = _.get(
+            responses[3].data,
+            BudgetsMetricsFieldsMapping.dataPath,
+            [],
+          );
+          const expenditureValue = _.sumBy(
+            rawExpenditureResp,
+            BudgetsMetricsFieldsMapping.expenditureValue,
+          );
+          const budgetValue = _.sumBy(
+            rawBudgetResp,
             BudgetsMetricsFieldsMapping.budgetValue,
-            0,
           );
           const absorption = (expenditureValue / budgetValue) * 100;
 
           const groupedByOrganisationType = _.groupBy(
-            raw2,
+            [...rawOrgsExpenditureResp, ...rawOrgsBudgetResp],
             BudgetsMetricsFieldsMapping.organisationType,
           );
           const items = _.map(groupedByOrganisationType, (value, key) => {
@@ -1102,45 +1127,54 @@ export class BudgetsController {
       `implementationPeriod/grant/${componentField}/name`,
       'budget',
     );
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
-    const url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+
+    const expenditureUrl = `${urls.FI_TOTAL_EXPENDITURE_TO_LAST_EXPENDITURE}/${filterString1}`;
+    const disbursementUrl = `${urls.FI_TOTAL_DISBURSEMENT_TO_LAST_EXPENDITURE}/${filterString1}`;
+    const orgsExpenditureUrl = `${urls.FI_TOTAL_EXPENDITURE_TO_LAST_EXPENDITURE}/${filterString2}`;
+    const orgsDisbursementUrl = `${urls.FI_TOTAL_DISBURSEMENT_TO_LAST_EXPENDITURE}/${filterString2}`;
 
     return axios
-      .all([axios.get(url1), axios.get(url2)])
+      .all([
+        axios.get(expenditureUrl),
+        axios.get(disbursementUrl),
+        axios.get(orgsExpenditureUrl),
+        axios.get(orgsDisbursementUrl),
+      ])
       .then(
         axios.spread((...responses) => {
-          const raw1 = _.get(
+          const rawExpenditureResp = _.get(
             responses[0].data,
             BudgetsMetricsFieldsMapping.dataPath,
             [],
           );
-          const raw2 = _.get(
+          const rawDisbursementResp = _.get(
             responses[1].data,
             BudgetsMetricsFieldsMapping.dataPath,
             [],
           );
-          const expenditure = _.find(raw1, {
-            [BudgetsMetricsFieldsMapping.indicatorNameField]:
-              BudgetsMetricsFieldsMapping.expenditureIndicatorName,
-          });
-          const disbursement = _.find(raw1, {
-            [BudgetsMetricsFieldsMapping.indicatorNameField]:
-              BudgetsMetricsFieldsMapping.disbursementIndicatorName,
-          });
-          const expenditureValue = _.get(
-            expenditure,
-            BudgetsMetricsFieldsMapping.expenditureValue,
-            0,
+          const rawOrgsExpenditureResp = _.get(
+            responses[2].data,
+            BudgetsMetricsFieldsMapping.dataPath,
+            [],
           );
-          const disbursementValue = _.get(
-            disbursement,
+          const rawOrgsDisbursementResp = _.get(
+            responses[3].data,
+            BudgetsMetricsFieldsMapping.dataPath,
+            [],
+          );
+
+          const expenditureValue = _.sumBy(
+            rawExpenditureResp,
+            BudgetsMetricsFieldsMapping.expenditureValue,
+          );
+          const disbursementValue = _.sumBy(
+            rawDisbursementResp,
             BudgetsMetricsFieldsMapping.disbursementValue,
-            0,
           );
           const utilization = (expenditureValue / disbursementValue) * 100;
 
           const groupedByOrganisationType = _.groupBy(
-            raw2,
+            [...rawOrgsExpenditureResp, ...rawOrgsDisbursementResp],
             BudgetsMetricsFieldsMapping.organisationType,
           );
           const items = _.map(groupedByOrganisationType, (value, key) => {
@@ -1277,55 +1311,100 @@ export class BudgetsController {
       'implementationPeriod/grant/activityArea/name',
       'budget',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const cashBalanceUrl = `${urls.FI_OPENING_CASH_BALANCE}/${filterString}`;
+    const budgetUrl = `${urls.FI_TOTAL_BUDGET_TO_LAST_EXPENDITURE}/${filterString}`;
+    const disbursementUrl = `${urls.FI_TOTAL_DISBURSEMENT_TO_LAST_EXPENDITURE}/${filterString}`;
+    const expenditureUrl = `${urls.FI_TOTAL_EXPENDITURE_TO_LAST_EXPENDITURE}/${filterString}`;
 
     return axios
-      .get(url)
-      .then(async (resp: AxiosResponse) => {
-        const rawData = _.get(resp.data, BudgetsCyclesMapping.dataPath, []);
+      .all([
+        axios.get(cashBalanceUrl),
+        axios.get(budgetUrl),
+        axios.get(disbursementUrl),
+        axios.get(expenditureUrl),
+      ])
+      .then(
+        axios.spread(async (...responses) => {
+          const rawCashBalanceResp = _.get(
+            responses[0].data,
+            BudgetsCyclesMapping.dataPath,
+            [],
+          );
+          const rawBudgetResp = _.get(
+            responses[1].data,
+            BudgetsCyclesMapping.dataPath,
+            [],
+          );
+          const rawDisbursementResp = _.get(
+            responses[2].data,
+            BudgetsCyclesMapping.dataPath,
+            [],
+          );
+          const rawExpenditureResp = _.get(
+            responses[3].data,
+            BudgetsCyclesMapping.dataPath,
+            [],
+          );
 
-        const cmsResponse = await axios.get(
-          `${process.env.CMS_API}/pages-home?locale=en`,
-          {
-            headers: {
-              Authorization: `Bearer ${process.env.CMS_TOKEN}`,
+          const cmsResponse = await axios.get(
+            `${process.env.CMS_API}/pages-home?locale=en`,
+            {
+              headers: {
+                Authorization: `Bearer ${process.env.CMS_TOKEN}`,
+              },
             },
-          },
-        );
+          );
 
-        const chartCycles = _.get(cmsResponse, 'data.data.chartCycles', []);
+          const chartCycles = _.get(cmsResponse, 'data.data.chartCycles', []);
 
-        const data = _.orderBy(
-          _.map(
-            _.filter(
-              rawData,
-              item =>
-                _.get(item, BudgetsCyclesMapping.cycleFrom, null) !== null,
+          const data = _.orderBy(
+            _.map(
+              _.filter(
+                _.uniqBy(
+                  [
+                    ...rawCashBalanceResp,
+                    ...rawBudgetResp,
+                    ...rawDisbursementResp,
+                    ...rawExpenditureResp,
+                  ],
+                  item => {
+                    const from = _.get(
+                      item,
+                      BudgetsCyclesMapping.cycleFrom,
+                      '',
+                    );
+                    const to = _.get(item, BudgetsCyclesMapping.cycleTo, '');
+                    return `${from} - ${to}`;
+                  },
+                ),
+                item =>
+                  _.get(item, BudgetsCyclesMapping.cycleFrom, null) !== null,
+              ),
+              item => {
+                const from = _.get(item, BudgetsCyclesMapping.cycleFrom, '');
+                const to = _.get(item, BudgetsCyclesMapping.cycleTo, '');
+
+                let value = from;
+
+                if (from && to) {
+                  value = `${from} - ${to}`;
+                }
+
+                const name = _.find(chartCycles, {value})?.name ?? value;
+
+                return {
+                  name,
+                  value: name,
+                };
+              },
             ),
-            item => {
-              const from = _.get(item, BudgetsCyclesMapping.cycleFrom, '');
-              const to = _.get(item, BudgetsCyclesMapping.cycleTo, '');
+            item => parseInt(item.value.toString().split(' - ')[0], 10),
+            'asc',
+          );
 
-              let value = from;
-
-              if (from && to) {
-                value = `${from} - ${to}`;
-              }
-
-              const name = _.find(chartCycles, {value})?.name ?? value;
-
-              return {
-                name,
-                value: name,
-              };
-            },
-          ),
-          item => parseInt(item.value.toString().split(' - ')[0], 10),
-          'asc',
-        );
-
-        return {data};
-      })
+          return {data};
+        }),
+      )
       .catch(handleDataApiError);
   }
 }

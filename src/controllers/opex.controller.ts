@@ -63,7 +63,7 @@ async function getHierarchy(url: string): Promise<HierarchyNode[]> {
     };
 
     data.forEach((item: any) => {
-      const category = item.financialCategory;
+      const category = item.fc;
       if (!category) return;
 
       const path = [...getAncestorNames(category), category.name];
@@ -210,7 +210,7 @@ export class OPEXController {
       'budget',
     );
 
-    const url = `${urls.FINANCIAL_INDICATORS}/${latestYearFilterString}`;
+    const url = `${urls.FI_OPEX}/${latestYearFilterString}`;
 
     return axios
       .get(url)
@@ -348,14 +348,14 @@ export class OPEXController {
         'budget',
       );
 
-    const fullYearBudgetUrl = `${urls.FINANCIAL_INDICATORS}/${fullYearBudgetFilterString}`;
-    const growthUrl = `${urls.FINANCIAL_INDICATORS}/${growthFilterString}`;
-    const totalActualUrl = `${urls.FINANCIAL_INDICATORS}/${totalActualFilterString}`;
-    const workforceUrl = `${urls.FINANCIAL_INDICATORS}/${workforceFilterString}`;
-    const nonWorkforceUrl = `${urls.FINANCIAL_INDICATORS}/${nonWorkforceFilterString}`;
-    const cumulativeTotalBudgetAbsorptionUrl = `${urls.FINANCIAL_INDICATORS}/${cumulativeTotalBudgetAbsorptionFilterString}`;
-    const cumulativeTotalBudgetWorkforceAbsorptionUrl = `${urls.FINANCIAL_INDICATORS}/${cumulativeTotalBudgetWorkforceAbsorptionFilterString}`;
-    const cumulativeTotalBudgetNonWorkforceAbsorptionUrl = `${urls.FINANCIAL_INDICATORS}/${cumulativeTotalBudgetNonWorkforceAbsorptionFilterString}`;
+    const fullYearBudgetUrl = `${urls.FI_OPEX}/${fullYearBudgetFilterString}`;
+    const growthUrl = `${urls.FI_OPEX}/${growthFilterString}`;
+    const totalActualUrl = `${urls.FI_OPEX}/${totalActualFilterString}`;
+    const workforceUrl = `${urls.FI_OPEX}/${workforceFilterString}`;
+    const nonWorkforceUrl = `${urls.FI_OPEX}/${nonWorkforceFilterString}`;
+    const cumulativeTotalBudgetAbsorptionUrl = `${urls.FI_OPEX}/${cumulativeTotalBudgetAbsorptionFilterString}`;
+    const cumulativeTotalBudgetWorkforceAbsorptionUrl = `${urls.FI_OPEX}/${cumulativeTotalBudgetWorkforceAbsorptionFilterString}`;
+    const cumulativeTotalBudgetNonWorkforceAbsorptionUrl = `${urls.FI_OPEX}/${cumulativeTotalBudgetNonWorkforceAbsorptionFilterString}`;
 
     return axios
       .all([
@@ -563,8 +563,8 @@ export class OPEXController {
       'budget',
     );
 
-    const actualsLineUrl = `${urls.FINANCIAL_INDICATORS}/${actualsLineFilterString}`;
-    const budgetsLineUrl = `${urls.FINANCIAL_INDICATORS}/${budgetsLineFilterString}`;
+    const actualsLineUrl = `${urls.FI_OPEX}/${actualsLineFilterString}`;
+    const budgetsLineUrl = `${urls.FI_OPEX}/${budgetsLineFilterString}`;
 
     return axios
       .all([axios.get(actualsLineUrl), axios.get(budgetsLineUrl)])
@@ -641,7 +641,7 @@ export class OPEXController {
       'disbursement',
     );
 
-    const disbursementsUrl = `${urls.FINANCIAL_INDICATORS}/${disbursementsFilterString}`;
+    const disbursementsUrl = `${urls.FI_DISBURSEMENT}/${disbursementsFilterString}`;
     const disbursementsData =
       type === 'disbursement'
         ? await axios.get(disbursementsUrl).then(resp => {
@@ -678,7 +678,7 @@ export class OPEXController {
       'budget',
     );
 
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_OPEX}/${filterString}`;
 
     return axios
       .get(url)
@@ -809,7 +809,7 @@ export class OPEXController {
       'budget',
     );
 
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_OPEX}/${filterString}`;
 
     return axios
       .all([axios.get(url)])
@@ -861,7 +861,7 @@ export class OPEXController {
       'budget',
     );
 
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_OPEX}/${filterString}`;
 
     return axios
       .all([axios.get(url)])
@@ -970,8 +970,8 @@ export class OPEXController {
       'budget',
     );
 
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
-    const annualTotalsUrl = `${urls.FINANCIAL_INDICATORS}/${annualTotalsFilterString}`;
+    const url = `${urls.FI_OPEX}/${filterString}`;
+    const annualTotalsUrl = `${urls.FI_OPEX}/${annualTotalsFilterString}`;
 
     return axios
       .all([axios.get(url), axios.get(annualTotalsUrl)])
@@ -1159,7 +1159,7 @@ export class OPEXController {
       'budget',
     );
 
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_OPEX}/${filterString}`;
 
     return axios
       .get(url)
@@ -1270,8 +1270,8 @@ export class OPEXController {
       'budget',
     );
 
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
-    const hierarchyUrl = `${urls.FINANCIAL_INDICATORS}/${hierarchyFilterString}`;
+    const url = `${urls.FI_OPEX}/${filterString}`;
+    const hierarchyUrl = `${urls.FI_OPEX}/${hierarchyFilterString}`;
 
     const hierarchy = await getHierarchy(hierarchyUrl);
 

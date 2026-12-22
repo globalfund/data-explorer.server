@@ -159,7 +159,7 @@ export class ExpendituresController {
       'expenditure',
     );
 
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_EXPENDITURE}/${filterString}`;
 
     rowField = rowField.replace(/\//g, '.');
     subRowField = subRowField.replace(/\//g, '.');
@@ -296,7 +296,7 @@ export class ExpendituresController {
       `${componentField}/parent/parent/name`,
       'expenditure',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_EXPENDITURE}/${filterString}`;
 
     return axios
       .get(url)
@@ -358,7 +358,7 @@ export class ExpendituresController {
       `${componentField}/parent/parent/name`,
       'expenditure',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_EXPENDITURE}/${filterString}`;
 
     return axios
       .get(url)
@@ -428,7 +428,7 @@ export class ExpendituresController {
       'implementationPeriod/grant/activityArea/name',
       'expenditure',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_EXPENDITURE}/${filterString}`;
 
     return axios
       .get(url)
@@ -491,7 +491,7 @@ export class ExpendituresController {
       'implementationPeriod/grant/activityArea/name',
       'expenditure',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_EXPENDITURE}/${filterString}`;
 
     return axios
       .get(url)

@@ -40,12 +40,18 @@ export class LocationController {
     filterString1 = filterString1.replace('<filterString>', '');
     filterString2 = filterString2.replace('<filterString>', '');
     filterString3 = filterString3.replace('<filterString>', '');
-    const url1 = `${urls.FINANCIAL_INDICATORS}/${filterString1}`;
-    const url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
-    const url3 = `${urls.FINANCIAL_INDICATORS}/${filterString3}`;
+    const url1 = `${urls.FI_DISBURSEMENT}/${filterString1}`;
+    const url2 = `${urls.FI_DISBURSEMENT}/${filterString2}`;
+    const url3_1 = `${urls.FI_DISBURSEMENT}/${filterString3}`;
+    const url3_2 = `${urls.FI_COMMITMENT}/${filterString3}`;
 
     return axios
-      .all([axios.get(url1), axios.get(url2), axios.get(url3)])
+      .all([
+        axios.get(url1),
+        axios.get(url2),
+        axios.get(url3_1),
+        axios.get(url3_2),
+      ])
       .then(
         axios.spread((...responses) => {
           const rawPie1 = _.get(
@@ -60,6 +66,11 @@ export class LocationController {
           );
           const rawPie3 = _.get(
             responses[2].data,
+            PieChartsMapping.dataPath,
+            [],
+          );
+          const rawPie4 = _.get(
+            responses[3].data,
             PieChartsMapping.dataPath,
             [],
           );
@@ -86,19 +97,26 @@ export class LocationController {
             },
           }));
 
-          const totalPie3 = _.sumBy(rawPie3, PieChartsMapping.count);
-          const dataPie3 = rawPie3.map((item: any, index: number) => ({
-            name: _.get(item, PieChartsMapping.pie3Field, '').replace(
-              '_ReferenceRate',
-              '',
-            ),
-            value: (_.get(item, PieChartsMapping.count, 0) * 100) / totalPie3,
-            amount: _.get(item, PieChartsMapping.count, 0),
-            itemStyle: {
-              color:
-                PieChartsMapping.colors[index % PieChartsMapping.colors.length],
-            },
-          }));
+          const totalPie3 = _.sumBy(
+            [...rawPie3, ...rawPie4],
+            PieChartsMapping.count,
+          );
+          const dataPie3 = [...rawPie3, ...rawPie4].map(
+            (item: any, index: number) => ({
+              name: _.get(item, PieChartsMapping.pie3Field, '').replace(
+                '_ReferenceRate',
+                '',
+              ),
+              value: (_.get(item, PieChartsMapping.count, 0) * 100) / totalPie3,
+              amount: _.get(item, PieChartsMapping.count, 0),
+              itemStyle: {
+                color:
+                  PieChartsMapping.colors[
+                    index % PieChartsMapping.colors.length
+                  ],
+              },
+            }),
+          );
 
           return {
             data: {

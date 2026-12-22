@@ -30,7 +30,7 @@ const MAPPING = {
     allocation:
       '(contains(geography/code,<value>) OR contains(geography/name,<value>) OR contains(activityArea/name,<value>))',
     budget:
-      '(<geography> OR <component> OR contains(financialCategory/name,<value>) OR contains(financialCategory/parent/name,<value>) OR contains(financialCategory/parent/parent/name,<value>))',
+      '(<geography> OR <component> OR contains(fc/name,<value>) OR contains(fc/parent/name,<value>) OR contains(fc/parent/parent/name,<value>))',
     generic: '(<geography> OR <component>)',
     expenditure:
       '(<geography> OR contains(<componentField>/name,<value>) OR contains(<componentField>/parent/name,<value>))',

@@ -5,5 +5,5 @@
   "component": "activityArea.name",
   "geography": "geography.code",
   "value": "value",
-  "urlParams": "?$apply=filter(programmaticDataset eq 'Annual_Results'<filterString>)/groupby((indicatorName,activityArea/name,resultValueYear,geography/code),aggregate(resultValueNumerator with sum as value))&$orderby=value desc"
+  "urlParams": "?$apply=filter(<filterString>)/groupby((indicatorName,activityArea/name,resultValueYear,geography/code),aggregate(resultValueNumerator with sum as value))&$orderby=value desc"
 }

@@ -3,7 +3,7 @@
   "actualAmount": "actual",
   "plannedAmount": "planned",
   "year": "periodFrom",
-  "category": "financialCategory.name",
+  "category": "fc.name",
   "categoryOrder": [
     "LFA Fees",
     "CCM Funding",
@@ -23,6 +23,6 @@
     "Total Non-recurring costs",
     "Total operating costs"
   ],
-  "urlParams": "?$apply=filter(financialDataSet eq 'OPEX_ReferenceRate' AND financialCategory/name ne null<filterString>)/groupby((periodFrom,financialCategory/name),aggregate(actualAmount with sum as actual,plannedAmount with sum as planned))",
-  "hierarchyUrlParams": "?$filter=financialDataSet eq 'OPEX_ReferenceRate' AND financialCategory/name ne null<filterString>&$select=periodFrom,financialCategory,actualAmount,plannedAmount&$expand=financialCategory($expand=parent($expand=parent),children($expand=children))"
+  "urlParams": "?$apply=filter(financialCategories/any(c: c/name ne null)<filterString>)/join(financialCategories as fc)/groupby((periodFrom,fc/name),aggregate(actualAmount with sum as actual,plannedAmount with sum as planned))",
+  "hierarchyUrlParams": "?$filter=financialCategories/any(c: c/name ne null)<filterString>&$select=periodFrom,fc,actualAmount,plannedAmount&$expand=fc($expand=parent($expand=parent),children($expand=children))"
 }

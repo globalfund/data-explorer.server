@@ -2,6 +2,6 @@
   "dataPath": "value",
   "actualAmount": "actual",
   "year": "periodFrom",
-  "category": "financialCategory.name",
-  "urlParams": "?$apply=filter(financialDataSet eq 'OPEX_ReferenceRate' AND not(financialCategory/name in (null, 'Total operating costs','Total Non-recurring costs','Workforce','Opex before non-recurring costs','Costs Secretariat and OIG','Extraordinary Costs'))<filterString>)/groupby((periodFrom,financialCategory/name),aggregate(actualAmount with sum as actual))"
+  "category": "fc.name",
+  "urlParams": "?$apply=filter(not(financialCategories/any(c: c/name in (null, 'Total operating costs','Total Non-recurring costs','Workforce','Opex before non-recurring costs','Costs Secretariat and OIG','Extraordinary Costs')))<filterString>)/join(financialCategories as fc)/groupby((periodFrom,fc/name),aggregate(actualAmount with sum as actual))"
 }

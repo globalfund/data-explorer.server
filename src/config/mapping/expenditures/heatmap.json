@@ -3,7 +3,7 @@
   "budget": "value2",
   "expenditure": "value1",
   "cycle": "periodCovered",
-  "urlParams": "?$apply=filter(financialDataSet eq 'Expenditure_Intervention_ReferenceRate' AND isLatestReported eq true<filterString>)/groupby((<rowField>,<columnField>),aggregate(actualAmountCumulative with sum as value1,plannedAmountCumulative with sum as value2))",
+  "urlParams": "?$apply=filter(isLatestReported eq true<filterString>)/groupby((<rowField>,<columnField>),aggregate(actualAmountCumulative with sum as value1,plannedAmountCumulative with sum as value2))",
   "url1Items": ["Malaria", "Tuberculosis"],
   "url2Items": ["HIV", "Other"],
   "fields": {
@@ -13,8 +13,8 @@
     "component": "implementationPeriod/grant/<componentField>/name",
     "module": "<componentField>/parent/name",
     "intervention": "<componentField>/name",
-    "investmentLandscape1": "financialCategory/parent/parent/name",
-    "investmentLandscape2": "financialCategory/parent/name",
-    "costCategory": "financialCategory/name"
+    "investmentLandscape1": "fc/parent/parent/name",
+    "investmentLandscape2": "fc/parent/name",
+    "costCategory": "fc/name"
   }
 }

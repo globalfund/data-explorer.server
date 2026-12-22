@@ -1,9 +1,9 @@
 {
-  "dataPath": "value",
+  "dataPath": "value[0]",
   "valueField": "value",
   "indicatorField": "indicatorName",
   "signed": "Total Signed Amount - Reference Rate",
   "commitment": "Total Commitment Amount - Reference Rate",
   "disbursement": "Total Disbursed Amount - Reference Rate",
-  "urlParams": "?$apply=filter(indicatorName in ('Total Signed Amount - Reference Rate','Total Commitment Amount - Reference Rate','Total Disbursed Amount - Reference Rate')<filterString>)/groupby((indicatorName),aggregate(actualAmount with sum as value))"
+  "urlParams": "?$apply=filter(<filterString>)/aggregate(actualAmount with sum as value)"
 }

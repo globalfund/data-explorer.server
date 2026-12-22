@@ -4,8 +4,8 @@
   "name": "periodCovered",
   "value": "value",
   "countryCode": "donor/geography/code",
-  "pledgesUrlParams": "?$apply=filter(financialDataSet eq 'Pledges_Contributions' AND indicatorName eq 'Pledge - Reference Rate'<filterString>)/groupby((periodCovered),aggregate(plannedAmount with sum as value))&$orderby=periodCovered asc",
-  "contributionsUrlParams": "?$apply=filter(financialDataSet eq 'Pledges_Contributions' AND indicatorName eq 'Contribution - Reference Rate'<filterString>)/groupby((periodCovered),aggregate(actualAmount with sum as value))&$orderby=periodCovered asc",
+  "pledgesUrlParams": "?$apply=filter(<filterString>)/groupby((periodCovered),aggregate(plannedAmount with sum as value))&$orderby=periodCovered asc",
+  "contributionsUrlParams": "?$apply=filter(<filterString>)/groupby((periodCovered),aggregate(actualAmount with sum as value))&$orderby=periodCovered asc",
   "donorBarType": "donor.type.name",
   "donorBarDonor": "donor.name",
   "donorBarType2": "donor.type.parent.name",
@@ -14,5 +14,5 @@
   "donorBarIndicatorContribution": "Contribution - Reference Rate",
   "donorBarIndicatorPledgeAmount": "plannedAmount",
   "donorBarIndicatorContributionAmount": "actualAmount",
-  "donorBarUrlParams": "?$apply=filter(financialDataSet eq 'Pledges_Contributions' AND indicatorName in ('Pledge - Reference Rate','Contribution - Reference Rate')<filterString>)/groupby((donor/name,donor/type/name,donor/type/parent/name,indicatorName),aggregate(plannedAmount with sum as plannedAmount,actualAmount with sum as actualAmount))"
+  "donorBarUrlParams": "?$apply=filter(<filterString>)/groupby((donor/name,donor/type/name,donor/type/parent/name,indicatorName),aggregate(plannedAmount with sum as plannedAmount,actualAmount with sum as actualAmount))"
 }

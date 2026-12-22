@@ -1,12 +1,12 @@
 {
   "dataPath": "value",
-  "level1Field": "financialCategory.parent.parent.name",
-  "level2Field": "financialCategory.parent.name",
-  "level3Field": "financialCategory.name",
+  "level1Field": "fc.parent.parent.name",
+  "level2Field": "fc.parent.name",
+  "level3Field": "fc.name",
   "valueField": "value",
   "cycle": "periodFrom",
-  "urlParams": "?$apply=filter(contains(indicatorName, 'reference') AND financialDataSet eq 'GrantBudget_ReferenceRate'<filterString>)/groupby((financialCategory/name,financialCategory/parent/name,financialCategory/parent/parent/name),aggregate(plannedAmount with sum as value))",
+  "urlParams": "?$apply=filter(<filterString>)/join(financialCategories as fc)/groupby((fc/name,fc/parent/name,fc/parent/parent/name),aggregate(plannedAmount with sum as value))",
   "level1FieldVar2": "<componentField>.parent.name",
   "level2FieldVar2": "<componentField>.name",
-  "urlParamsVar2": "?$apply=filter(contains(indicatorName, 'reference') AND financialDataSet eq 'GrantBudget_ReferenceRate'<filterString>)/groupby((<componentField>/name,<componentField>/parent/name,<componentField>/parent/parent/name),aggregate(plannedAmount with sum as value))"
+  "urlParamsVar2": "?$apply=filter(<filterString>)/groupby((<componentField>/name,<componentField>/parent/name,<componentField>/parent/parent/name),aggregate(plannedAmount with sum as value))"
 }

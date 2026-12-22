@@ -53,10 +53,16 @@ export async function filterProgrammaticIndicators(
   if (str.length > 0) {
     str = str.replace(/&/g, '%26');
     if (urlParams) {
-      str = urlParams.replace('<filterString>', ` AND ${str}`);
+      str = urlParams.replace(
+        '<filterString>',
+        `${!urlParams.includes('(<filterString>)') ? ' AND ' : ''}${str}`,
+      );
     }
   } else if (urlParams) {
-    str = urlParams.replace('<filterString>', '');
+    str = str.replace('$filter=<filterString>&', '');
+    str = str.replace('filter(<filterString>)/', '');
+    str = str.replace('<filterString>/', '');
+    str = str.replace('<filterString>', '');
   }
 
   return str;

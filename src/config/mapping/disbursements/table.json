@@ -2,13 +2,13 @@
   "dataPath": "value",
   "indicatorField": "indicatorName",
   "signedIndicator": "Total Signed Amount - Reference Rate",
-  "commitmentIndicator": "Total Commitment Amount - Reference Rate",
-  "disbursementIndicator": "Total Disbursed Amount - Reference Rate",
+  "commitmentIndicator": "Commitment Amount - Reference Rate",
+  "disbursementIndicator": "Disbursement Amount - Reference Rate",
   "component": "implementationPeriod.grant.<componentField>.name",
   "grants": "count",
   "valueField": "value",
-  "urlParams1": "?$apply=filter(indicatorName in ('Total Signed Amount - Reference Rate','Total Commitment Amount - Reference Rate','Total Disbursed Amount - Reference Rate')<filterString>)/groupby((implementationPeriod/grant/<componentField>/name,indicatorName),aggregate(actualAmount with sum as value))&$orderby=value desc",
-  "urlParams2": "?$apply=filter(indicatorName in ('Total Signed Amount - Reference Rate','Total Commitment Amount - Reference Rate','Total Disbursed Amount - Reference Rate')<filterString>)/groupby((implementationPeriod/grant/<componentField>/parent/name,indicatorName),aggregate(actualAmount with sum as value))&$orderby=value desc",
+  "urlParams1": "?$apply=filter(<filterString>)/groupby((implementationPeriod/grant/<componentField>/name,indicatorName),aggregate(actualAmount with sum as value))&$orderby=value desc",
+  "urlParams2": "?$apply=filter(<filterString>)/groupby((implementationPeriod/grant/<componentField>/parent/name,indicatorName),aggregate(actualAmount with sum as value))&$orderby=value desc",
   "url1Items": ["Malaria", "Tuberculosis"],
   "url2Items": ["HIV", "Other"]
 }

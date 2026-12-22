@@ -31,7 +31,7 @@
     }
   ],
   "urlParams": [
-    "?$apply=filter(indicatorName eq 'Communicated Allocation - Reference Rate' AND financialDataSet eq 'CommunicatedAllocation_ReferenceRate'<filterString>)/groupby((activityArea/name),aggregate(actualAmount with sum as value))",
-    "?$apply=filter(indicatorName eq 'Communicated Allocation - Reference Rate' AND financialDataSet eq 'CommunicatedAllocation_ReferenceRate'<filterString>)/groupby((activityArea/name,geography/name),aggregate(actualAmount with sum as value))"
+    "?$apply=filter(<filterString>)/groupby((activityArea/name),aggregate(actualAmount with sum as value))",
+    "?$apply=filter(<filterString>)/groupby((activityArea/name,geography/name),aggregate(actualAmount with sum as value))"
   ]
 }

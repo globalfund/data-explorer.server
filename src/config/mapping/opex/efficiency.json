@@ -3,6 +3,6 @@
   "actualAmount": "actual",
   "pledgePeriod": "periodCovered",
   "disbursementPeriod": "periodFrom",
-  "urlParams": "?$apply=filter(financialDataSet eq 'OPEX_ReferenceRate' AND financialCategory/name eq 'Total operating costs'<filterString>)/groupby((<periodField>),aggregate(actualAmount with sum as actual))",
-  "disbursementsUrlParams": "?$apply=filter(financialDataSet eq 'Disbursement_ReferenceRate')/groupby((periodFrom),aggregate(actualAmount with sum as actual))"
+  "urlParams": "?$apply=filter(financialCategories/any(c: c/name eq 'Total operating costs')<filterString>)/groupby((<periodField>),aggregate(actualAmount with sum as actual))",
+  "disbursementsUrlParams": "?$apply=groupby((periodFrom),aggregate(actualAmount with sum as actual))"
 }

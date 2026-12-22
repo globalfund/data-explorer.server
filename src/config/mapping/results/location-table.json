@@ -4,5 +4,5 @@
   "name": "indicatorName",
   "component": "activityArea.name",
   "value": "value",
-  "urlParams": "?$apply=filter(geography/code eq '<countryCode>' AND resultValueYear eq <cycle> AND programmaticDataset eq 'Annual_Results'<search>)/groupby((indicatorName,activityArea/name),aggregate(resultValueNumerator with sum as value))"
+  "urlParams": "?$apply=filter(geography/code eq '<countryCode>' AND resultValueYear eq <cycle><search>)/groupby((indicatorName,activityArea/name),aggregate(resultValueNumerator with sum as value))"
 }

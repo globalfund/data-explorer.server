@@ -24,5 +24,5 @@
   "resultValueDenominator": "resultValueDenominator",
   "resultValueText": "resultValueText",
   "achievement": "performance",
-  "urlParams": "?$filter=programmaticDataSet eq 'IMPLEMENTATION_PERIOD_TARGETS_RESULTS' AND implementationPeriod/code eq '<grantIP>' AND valueType eq '<type>'<search>&$expand=activityArea($select=name)&$select=activityArea,indicatorName,isReversed,geographicCoverage,startDate,baselineValuePercentage,baselineValueNumerator,baselineValueDenominator,baselineValueText,targetValueYear,targetValuePercentage,targetValueNumerator,targetValueDenominator,targetValueText,resultValuePercentage,resultValueNumerator,resultValueDenominator,resultValueText,performance,grouping_Level1,grouping_Level2"
+  "urlParams": "?$filter=implementationPeriod/code eq '<grantIP>' AND valueType eq '<type>'<search>&$expand=activityArea($select=name)&$select=activityArea,indicatorName,isReversed,geographicCoverage,startDate,baselineValuePercentage,baselineValueNumerator,baselineValueDenominator,baselineValueText,targetValueYear,targetValuePercentage,targetValueNumerator,targetValueDenominator,targetValueText,resultValuePercentage,resultValueNumerator,resultValueDenominator,resultValueText,performance,grouping_Level1,grouping_Level2"
 }

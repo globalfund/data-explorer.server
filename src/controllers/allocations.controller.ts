@@ -72,7 +72,7 @@ export class AllocationsController {
       'activityArea/name',
       'allocation',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_ALLOCATION}/${filterString}`;
 
     return axios
       .get(url)
@@ -158,7 +158,7 @@ export class AllocationsController {
       'activityArea/name',
       'allocation',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_ALLOCATION}/${filterString}`;
 
     return axios
       .get(url)
@@ -206,7 +206,7 @@ export class AllocationsController {
       'activityArea/name',
       'allocation',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_ALLOCATION}/${filterString}`;
 
     return axios
       .get(url)
@@ -281,7 +281,7 @@ export class AllocationsController {
       'activityArea/name',
       'allocation',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_ALLOCATION}/${filterString}`;
 
     return axios
       .get(url)
@@ -367,8 +367,8 @@ export class AllocationsController {
       'activityArea/name',
       'allocation',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
-    const url2 = `${urls.FINANCIAL_INDICATORS}/${filterString2}`;
+    const url = `${urls.FI_ALLOCATION}/${filterString}`;
+    const url2 = `${urls.FI_ALLOCATION}/${filterString2}`;
 
     const data = await getAllocationsData(url);
     const countriesCount = await axios
@@ -396,7 +396,7 @@ export class AllocationsController {
       'allocation',
     );
 
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_ALLOCATION}/${filterString}`;
 
     const data = await getAllocationsData(url);
 
@@ -413,7 +413,7 @@ export class AllocationsController {
       'activityArea/name',
       'allocation',
     );
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_ALLOCATION}/${filterString}`;
 
     return axios
       .get(url)

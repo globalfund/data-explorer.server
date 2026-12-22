@@ -27,7 +27,7 @@ export class ResultsController {
       },
       ResultsPolylineMappingFields.urlParams,
     );
-    const url = `${urls.PROGRAMMATIC_INDICATORS}/${filterString}`;
+    const url = `${urls.PR_ANNUAL_RESULTS}/${filterString}`;
 
     return axios
       .get(url)
@@ -79,7 +79,7 @@ export class ResultsController {
       this.req.query,
       ResultsTableMappingFields.urlParams,
     );
-    const url = `${urls.PROGRAMMATIC_INDICATORS}/${filterString}`;
+    const url = `${urls.PR_ANNUAL_RESULTS}/${filterString}`;
 
     return axios
       .get(url)
@@ -130,7 +130,7 @@ export class ResultsController {
       },
       ResultsGroupedByComponentMappingFields.urlParams,
     );
-    const url = `${urls.PROGRAMMATIC_INDICATORS}/${filterString}`;
+    const url = `${urls.PR_ANNUAL_RESULTS}/${filterString}`;
 
     return axios
       .get(url)
@@ -200,7 +200,7 @@ export class ResultsController {
       {...this.req.query, years: cycle.toString()},
       ResultsStatsMappingFields.urlParams,
     );
-    const url = `${urls.PROGRAMMATIC_INDICATORS}/${filterString}`;
+    const url = `${urls.PR_ANNUAL_RESULTS}/${filterString}`;
 
     return axios
       .get(url)
@@ -255,7 +255,7 @@ export class ResultsController {
           ? ` AND (contains(geography/code,'${search}') OR contains(activityArea/name,'${search}') OR contains(indicatorName,'${search}'))`
           : '',
       );
-    const url = `${urls.PROGRAMMATIC_INDICATORS}/${filterString}`;
+    const url = `${urls.PR_ANNUAL_RESULTS}/${filterString}`;
 
     return axios
       .get(url)
@@ -289,7 +289,7 @@ export class ResultsController {
       this.req.query,
       ResultsCyclesMappingFields.urlParams,
     );
-    const url = `${urls.PROGRAMMATIC_INDICATORS}/${filterString}`;
+    const url = `${urls.PR_ANNUAL_RESULTS}/${filterString}`;
 
     return axios
       .get(url)
@@ -316,7 +316,7 @@ export class ResultsController {
           };
         });
 
-        return {data: _.orderBy(data, 'value', 'desc')};
+        return {data: _.orderBy(_.uniqBy(data, 'value'), 'value', 'desc')};
       })
       .catch(handleDataApiError);
   }

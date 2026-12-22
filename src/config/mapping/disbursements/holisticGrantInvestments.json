@@ -1,9 +1,9 @@
 {
   "dataPath": "value",
-  "level1Field": "financialCategory.parent.name",
-  "level2Field": "financialCategory.name",
+  "level1Field": "fc.parent.name",
+  "level2Field": "fc.name",
   "valueField": "value",
   "cycle": "periodFrom",
   "nodeColors": ["#252C34", "#252C34", "#252C34"],
-  "urlParams": "?$apply=filter(contains(indicatorName, 'reference') AND financialDataSet eq 'Disbursement_ReferenceRate'<filterString>)/groupby((financialCategory/name,financialCategory/parent/name,financialCategory/parent/parent/name),aggregate(actualAmount with sum as value))"
+  "urlParams": "?$apply=filter(<filterString>)/join(financialCategories as fc)/groupby((fc/name,fc/parent/name,fc/parent/parent/name),aggregate(actualAmount with sum as value))"
 }

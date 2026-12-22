@@ -306,12 +306,20 @@ export class GrantsController {
     } else {
       filterString = filterString.replace('<filterString>', '');
     }
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const signedUrl = `${urls.FI_SIGNED}/${filterString}`;
+    const commitmentUrl = `${urls.FI_COMMITMENT}/${filterString}`;
+    const disbursementUrl = `${urls.FI_DISBURSEMENT}/${filterString}`;
 
     return axios
-      .get(url)
-      .then((resp: AxiosResponse) => {
-        const raw = _.get(resp.data, GrantImplementationMapping.dataPath, []);
+      .all([
+        axios.get(signedUrl),
+        axios.get(commitmentUrl),
+        axios.get(disbursementUrl),
+      ])
+      .then((resp: AxiosResponse[]) => {
+        const raw = _.get(resp[1].data, GrantImplementationMapping.dataPath, [])
+          .concat(_.get(resp[2].data, GrantImplementationMapping.dataPath, []))
+          .concat(_.get(resp[0].data, GrantImplementationMapping.dataPath, []));
         const groupedByName = _.groupBy(
           raw,
           GrantImplementationMapping.category,
@@ -356,7 +364,7 @@ export class GrantsController {
     } else {
       filterString = filterString.replace('<filterString>', '');
     }
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_DISBURSEMENT}/${filterString}`;
 
     return axios
       .get(url)
@@ -431,7 +439,7 @@ export class GrantsController {
     } else {
       filterString = filterString.replace('<filterString>', '');
     }
-    const url = `${urls.FINANCIAL_INDICATORS}/${filterString}`;
+    const url = `${urls.FI_BUDGET}/${filterString}`;
 
     return axios
       .get(url)
@@ -562,7 +570,7 @@ export class GrantsController {
     const type = _.get(this.req.query, 'type', 'Impact indicator') as string;
     const search = _.toString(this.req.query.q).replace(/'/g, "''");
     const url = `${
-      urls.PROGRAMMATIC_INDICATORS
+      urls.PR_TARGET_RESULTS
     }/${GrantTargetsResultsMapping.urlParams
       .replace('<grantIP>', `${id}P0${ip}`)
       .replace('<type>', type)}`.replace(
